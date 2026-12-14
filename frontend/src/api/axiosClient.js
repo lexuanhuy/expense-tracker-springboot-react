@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const axiosClient = axios.create({
-  baseURL: '/api',
+  baseURL: import.meta.env.VITE_API_BASE_URL || '/api',
   headers: {
     'Content-Type': 'application/json',
   },
@@ -9,9 +9,11 @@ const axiosClient = axios.create({
 
 axiosClient.interceptors.request.use((config) => {
   const token = localStorage.getItem('token');
+
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
+
   return config;
 });
 
@@ -23,6 +25,7 @@ axiosClient.interceptors.response.use(
       localStorage.removeItem('user');
       window.dispatchEvent(new Event('auth:logout'));
     }
+
     return Promise.reject(error);
   }
 );
