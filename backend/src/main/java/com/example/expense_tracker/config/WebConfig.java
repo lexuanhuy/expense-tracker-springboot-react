@@ -24,8 +24,13 @@ public class WebConfig implements WebMvcConfigurer {
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/api/**")
-                .allowedOriginPatterns("*")
-                .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
+                .allowedOrigins(
+                        "http://localhost:5173",
+                        "https://your-frontend.vercel.app"
+                )
+                .allowedMethods(
+                        "GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"
+                )
                 .allowedHeaders("*");
     }
 }
