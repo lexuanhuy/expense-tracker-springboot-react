@@ -1,5 +1,48 @@
 # expense-tracker-springboot-react
 
+## Cấu trúc thư mục dự án ExpenseTracker
+
+Tài liệu mô tả kiến trúc thư mục tổng quan của dự án (monorepo gồm **Backend Spring Boot** và **Frontend Vite + React**), kèm một số file cấu hình và điểm khởi đầu quan trọng.
+
+```text
+expense-tracker/
+├── backend/                                # Ứng dụng Backend (Spring Boot REST API)
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/.../expensetracker/    # Mã nguồn chính của Backend
+│   │   │   │   ├── config/                 # Cấu hình bảo mật, CORS, JWT filter, bean hệ thống
+│   │   │   │   ├── controller/             # Tiếp nhận request REST API (/api/auth, /api/categories, /api/transactions)
+│   │   │   │   ├── dto/                    # Đối tượng truyền dữ liệu Request / Response
+│   │   │   │   ├── entity/                 # Thực thể ánh xạ bảng MySQL (User, Category, Transaction, RefreshToken)
+│   │   │   │   ├── exception/              # Xử lý ngoại lệ tập trung và chuẩn hóa mã lỗi HTTP
+│   │   │   │   ├── repository/             # Truy vấn dữ liệu với Spring Data JPA
+│   │   │   │   ├── security/               # Xử lý sinh/xác thực Access Token, Refresh Token và ngữ cảnh người dùng
+│   │   │   │   ├── service/                # Xử lý logic nghiệp vụ (xác thực, danh mục, giao dịch, thống kê)
+│   │   │   │   └── *Application.java       # Điểm khởi chạy ứng dụng Spring Boot
+│   │   │   └── resources/                  # Tài nguyên và cấu hình ứng dụng
+│   │   │       └── application.properties  # Cấu hình port, kết nối MySQL, JWT secret và TTL token
+│   │   └── test/                           # Kiểm thử đơn vị và tích hợp cho Backend
+│   ├── pom.xml                             # Khai báo dependency Maven và cấu hình build Java
+│   └── Dockerfile                          # Đóng gói container Backend khi deploy lên cloud (Render)
+│
+├── frontend/                               # Ứng dụng Frontend (Vite + React + Tailwind CSS)
+│   ├── public/                             # Tài nguyên tĩnh (favicon, icon, manifest)
+│   ├── src/                                # Mã nguồn chính của giao diện người dùng
+│   │   ├── api/                            # Cấu hình Axios interceptor (tự refresh token) và các module gọi API
+│   │   ├── components/                     # Thành phần UI tái sử dụng (QuickEntryCard, SuccessPopup, Nav, TransactionCard)
+│   │   ├── context/                        # Quản lý trạng thái toàn cục (AuthContext, ThemeContext)
+│   │   ├── pages/                          # Các màn hình chính (AuthPage, HomePage, TransactionsPage, ReportsPage, CategoriesPage)
+│   │   ├── utils/                          # Hàm tiện ích định dạng tiền tệ VND, xử lý ngày tháng
+│   │   ├── App.jsx                         # Điều hướng tab chính, layout responsive và bọc các Provider
+│   │   └── index.css                       # Khai báo Tailwind CSS v4 và biến giao diện Sáng / Tối
+│   ├── .env.example                        # Mẫu biến môi trường (VITE_API_BASE_URL cho môi trường deploy)
+│   ├── package.json                        # Khai báo thư viện (React, Recharts, Tailwind, Icons) và script chạy
+│   └── vite.config.js                      # Cấu hình Vite dev server và proxy /api về Backend local
+│
+└── README.md                               # Tổng quan dự án và hướng dẫn cài đặt, chạy local / deploy
+```
+
+
 ## Chạy ứng dụng ở môi trường Local
 
 ### 1. Yêu cầu môi trường
