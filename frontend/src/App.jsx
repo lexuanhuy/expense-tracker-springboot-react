@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { ThemeProvider } from './context/ThemeContext';
 import BottomNav from './components/BottomNav';
 import SidebarNav from './components/SidebarNav';
 import AuthPage from './pages/AuthPage';
 import HomePage from './pages/HomePage';
 import TransactionsPage from './pages/TransactionsPage';
+import ReportsPage from './pages/ReportsPage';
 import CategoriesPage from './pages/CategoriesPage';
 
 function ExpenseAppShell() {
@@ -19,7 +21,7 @@ function ExpenseAppShell() {
   const triggerRefresh = () => setRefreshKey((prev) => prev + 1);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 md:flex">
+    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 md:flex">
       <SidebarNav
         activeTab={activeTab}
         onChangeTab={setActiveTab}
@@ -28,16 +30,20 @@ function ExpenseAppShell() {
       />
 
       <div className="flex min-w-0 flex-1 flex-col pb-20 md:pb-8">
-        <header className="sticky top-0 z-20 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur md:hidden">
+        <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/90 backdrop-blur dark:border-slate-800/80 dark:bg-slate-950/90 md:hidden">
           <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
             <div className="min-w-0">
-              <span className="text-sm font-bold text-emerald-400">ExpenseTracker</span>
-              <span className="ml-2 truncate text-xs text-slate-400">• {user?.fullName}</span>
+              <span className="text-sm font-bold text-emerald-600 dark:text-emerald-400">
+                ETracker
+              </span>
+              <span className="ml-2 truncate text-xs text-slate-500 dark:text-slate-400">
+                • {user?.fullName}
+              </span>
             </div>
             <button
               type="button"
               onClick={logout}
-              className="rounded-lg border border-slate-800 px-3 py-1.5 text-xs text-slate-300 hover:bg-slate-900"
+              className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs text-slate-700 hover:bg-slate-100 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-900"
             >
               Đăng xuất
             </button>
@@ -51,6 +57,7 @@ function ExpenseAppShell() {
           {activeTab === 'transactions' && (
             <TransactionsPage refreshKey={refreshKey} onMutated={triggerRefresh} />
           )}
+          {activeTab === 'reports' && <ReportsPage refreshKey={refreshKey} />}
           {activeTab === 'categories' && <CategoriesPage />}
         </main>
       </div>
@@ -62,8 +69,10 @@ function ExpenseAppShell() {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <ExpenseAppShell />
-    </AuthProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <ExpenseAppShell />
+      </AuthProvider>
+    </ThemeProvider>
   );
 }

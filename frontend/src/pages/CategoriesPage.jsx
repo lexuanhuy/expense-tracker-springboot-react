@@ -138,8 +138,8 @@ export default function CategoriesPage() {
               onChange={(e) => setType(e.target.value)}
               className="h-10 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 text-sm text-white outline-none focus:border-emerald-400"
             >
-              <option value="EXPENSE">Chi tiêu (EXPENSE)</option>
-              <option value="INCOME">Thu nhập (INCOME)</option>
+              <option value="EXPENSE">Chi tiêu</option>
+              <option value="INCOME">Thu nhập</option>
             </select>
           </div>
         </div>

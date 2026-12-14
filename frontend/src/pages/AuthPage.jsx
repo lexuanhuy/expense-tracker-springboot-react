@@ -46,16 +46,16 @@ export default function AuthPage() {
       <div className="w-full max-w-sm rounded-3xl border border-slate-800 bg-slate-900/90 p-6 shadow-xl">
         <div className="mb-6">
           <span className="inline-block rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-400">
-            ExpenseTracker
+            ETracker
           </span>
           <h1 className="mt-3 text-xl font-bold">
             {mode === 'login' ? 'Đăng nhập để ghi chi tiêu' : 'Tạo tài khoản mới'}
           </h1>
-          <p className="mt-1 text-xs text-slate-400">
+          {/* <p className="mt-1 text-xs text-slate-400">
             {mode === 'login'
               ? 'Vào thẳng màn hình nhập số tiền nhanh sau khi đăng nhập.'
               : 'Đăng ký xong hệ thống tự khởi tạo danh mục mặc định.'}
-          </p>
+          </p> */}
         </div>
 
         <div className="mb-4 grid grid-cols-2 gap-1.5 rounded-xl bg-slate-950 p-1">
@@ -91,7 +91,7 @@ export default function AuthPage() {
               <label className="mb-1 block text-xs text-slate-400">Họ tên</label>
               <input
                 type="text"
-                placeholder="Ví dụ: Nguyễn Minh"
+                placeholder="Ví dụ: Nguyễn Văn A"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 className="h-11 w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 text-sm text-white outline-none focus:border-emerald-400"
@@ -104,7 +104,7 @@ export default function AuthPage() {
             <input
               type="text"
               autoComplete="username"
-              placeholder="minh_dev"
+              placeholder="Ví dụ: nguyenvana"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               className="h-11 w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 text-sm text-white outline-none focus:border-emerald-400"

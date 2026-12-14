@@ -1,8 +1,9 @@
-import { FiHome, FiList, FiTag } from 'react-icons/fi';
+import { FiHome, FiList, FiPieChart, FiTag } from 'react-icons/fi';
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Trang chính', icon: FiHome },
   { id: 'transactions', label: 'Giao dịch', icon: FiList },
+  { id: 'reports', label: 'Báo cáo', icon: FiPieChart },
   { id: 'categories', label: 'Danh mục', icon: FiTag },
 ];
 

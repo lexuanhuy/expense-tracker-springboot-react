@@ -109,8 +109,8 @@ export default function HomePage({ refreshKey, onMutated }) {
               <div className="space-y-2.5">
                 {summary.expenseByCategory.map((item) => {
                   const total = Number(summary.totalExpense || 0);
-                  const pct = total > 0 ? Math.min(100, Math.round((Number(item.total || item.amount || 0) / total) * 100)) : 0;
-                  const val = Number(item.total ?? item.amount ?? 0);
+                  const pct = total > 0 ? Math.min(100, Math.round((Number(item.totalAmount || item.amount || 0) / total) * 100)) : 0;
+                  const val = Number(item.totalAmount ?? item.amount ?? 0);
                   return (
                     <div key={item.categoryId || item.categoryName}>
                       <div className="mb-1 flex items-center justify-between text-xs">
