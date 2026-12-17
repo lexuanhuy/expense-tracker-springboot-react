@@ -177,7 +177,7 @@ export default function QuickEntryCard({ onSaved }) {
                 type="date"
                 value={spentDate}
                 onChange={(e) => setSpentDate(e.target.value)}
-                className="h-10 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 text-xs text-slate-100 outline-none focus:border-emerald-400"
+                className="[color-scheme:dark] h-10 w-full rounded-xl border border-slate-700 bg-slate-950 px-3 text-xs text-slate-100 outline-none focus:border-emerald-400"
               />
             </div>
             <div>
