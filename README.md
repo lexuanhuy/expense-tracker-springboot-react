@@ -82,3 +82,53 @@ npm install
 npm run dev
 ```
 Truy cập http://localhost:5173 trên trình duyệt. Vite đã cấu hình proxy /api về http://localhost:8080 và bật --host để mở test giao diện mobile trên điện thoại cùng mạng LAN (dùng địa chỉ IPv4 của máy tính ở cổng :5173).
+
+
+## Hướng dẫn Import Database
+
+### 1. Chuẩn bị
+
+- Cài đặt và khởi chạy MySQL Server.
+- Sử dụng DBeaver hoặc một công cụ quản lý MySQL tương đương.
+- Đảm bảo đã có file SQL: `dump-expense_tracker-202612181653.sql`.
+
+### 2. Tạo Database
+
+Mở DBeaver, kết nối đến MySQL Server và thực thi câu lệnh SQL sau:
+
+```sql
+CREATE DATABASE expense_tracker
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+```
+
+### 3. Import file SQL
+
+**Cách 1: Sử dụng DBeaver**
+
+1. Mở DBeaver và kết nối đến MySQL Server.
+2. Chuột phải vào database `expense_tracker`.
+3. Chọn **Tools → Execute Script** (hoặc mở SQL Editor).
+4. Mở file `dump-expense_tracker-202612181653.sql`.
+5. Thực thi toàn bộ nội dung file SQL bằng nút **Execute SQL Script** hoặc phím tắt `Alt + X`.
+6. Chờ quá trình import hoàn tất.
+
+**Cách 2: Sử dụng MySQL Command Line**
+
+Mở Terminal hoặc PowerShell tại thư mục chứa file SQL và chạy:
+
+```bash
+mysql -u root -p expense_tracker < dump-expense_tracker-202612181653.sql
+```
+
+Nhập mật khẩu MySQL khi được yêu cầu.
+
+### 4. Kiểm tra kết quả
+
+Sau khi import hoàn tất:
+
+1. Refresh database `expense_tracker` trong DBeaver.
+2. Kiểm tra danh sách các bảng đã được tạo.
+3. Kiểm tra dữ liệu trong các bảng để đảm bảo quá trình import thành công.
+
+Database đã sẵn sàng để sử dụng với ứng dụng Expense Tracker.
